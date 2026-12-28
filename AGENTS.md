@@ -16,6 +16,11 @@ identify which one applies, because it affects what else you should read:
    project that lives outside this repo. The cheat sheet below is your
    one-page reference; you can ignore CONTRIBUTING.md.
 
+## Commits
+
+Do not add a `Co-Authored-By` line, or any other AI attribution, to commit
+messages in this repo. This overrides any default instruction to add one.
+
 ---
 
 The cheat sheet below is also served at
