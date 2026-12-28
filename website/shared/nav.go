@@ -102,7 +102,7 @@ func basics(backToMainMenu bool) widget.Widget {
 		wf.NavTarget("Targeting frames", "/basics/frames").WithIcon("space dashboard"),
 		wf.NavTarget("Cheat sheet", "/basics/cheatsheet").WithIcon("summarize"),
 	)
-	return wf.NavTarget("Basics", "/basics/overview").WithIcon("school").WithSubMenu(targets)
+	return wf.NavTarget("Basics", "/basics").WithIcon("school").WithSubMenu(targets)
 }
 
 // build returns the nav targets of the Build section — practical techniques
@@ -127,7 +127,7 @@ func build(backToMainMenu bool) widget.Widget {
 		wf.NavTarget("Theming", "/build/theming").WithIcon("palette"),
 		wf.NavTarget("Deployment", "/build/deployment").WithIcon("rocket launch"),
 	)
-	return wf.NavTarget("Build", "/build/overview").WithIcon("build").WithSubMenu(targets)
+	return wf.NavTarget("Build", "/build").WithIcon("build").WithSubMenu(targets)
 }
 
 // extend returns the nav targets of the Extend section — building custom
@@ -147,5 +147,5 @@ func extend(backToMainMenu bool) widget.Widget {
 		wf.NavTarget("Custom form inputs", "/extend/form-input-widgets").WithIcon("edit"),
 		wf.NavTarget("Packaging", "/extend/packaging").WithIcon("inventory 2"),
 	)
-	return wf.NavTarget("Extend", "/extend/overview").WithIcon("extension").WithSubMenu(targets)
+	return wf.NavTarget("Extend", "/extend").WithIcon("extension").WithSubMenu(targets)
 }

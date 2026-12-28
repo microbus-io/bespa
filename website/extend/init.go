@@ -34,6 +34,8 @@ var (
 // Init registers the web handlers with the global mux.
 func Init(m *http.ServeMux) error {
 	mux = m
+	// The nav menu links to /extend, so that its target is highlighted on all pages of the section
+	mux.Handle("/extend", http.RedirectHandler("/extend/overview", http.StatusFound))
 	mux.HandleFunc("/extend/overview", HandleOverview)
 	mux.HandleFunc("/extend/anatomy", HandleAnatomy)
 	mux.HandleFunc("/extend/composing", HandleComposing)

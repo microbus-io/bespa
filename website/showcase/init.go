@@ -41,6 +41,8 @@ var (
 // Init registers the web handlers with the global mux.
 func Init(m *http.ServeMux) error {
 	mux = m
+	// The nav menu links to /showcase, so that its target is highlighted on all pages of the section
+	mux.Handle("/showcase", http.RedirectHandler("/showcase/overview", http.StatusFound))
 	mux.HandleFunc("/showcase/overview", HandleHome)
 	mux.HandleFunc("/showcase/tab-switcher", HandleTabSwitcher)
 	mux.HandleFunc("/showcase/gallery", HandleGallery)

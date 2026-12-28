@@ -34,6 +34,8 @@ var (
 // Init registers the web handlers with the global mux.
 func Init(m *http.ServeMux) error {
 	mux = m
+	// The nav menu links to /basics, so that its target is highlighted on all pages of the section
+	mux.Handle("/basics", http.RedirectHandler("/basics/overview", http.StatusFound))
 	mux.HandleFunc("/basics/overview", HandleOverview)
 	mux.HandleFunc("/basics/cheatsheet", HandleCheatsheet)
 	mux.HandleFunc("/basics/declarative-views", HandleDeclarativeViews)

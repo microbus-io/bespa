@@ -34,6 +34,8 @@ var (
 // Init registers the web handlers with the global mux.
 func Init(m *http.ServeMux) error {
 	mux = m
+	// The nav menu links to /build, so that its target is highlighted on all pages of the section
+	mux.Handle("/build", http.RedirectHandler("/build/overview", http.StatusFound))
 	mux.HandleFunc("/build/overview", HandleOverview)
 	mux.HandleFunc("/build/handlers-and-routing", HandleHandlersRouting)
 	mux.HandleFunc("/build/sessions-and-auth", HandleSessionsAuth)
