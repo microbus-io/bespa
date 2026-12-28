@@ -5,15 +5,15 @@ go 1.27.3
 tool github.com/microbus-io/copyrighter
 
 require (
-	github.com/alecthomas/chroma/v2 v2.24.1
-	github.com/andybalholm/brotli v1.2.1
-	github.com/gomarkdown/markdown v0.0.0-20260417124207-7d523f7318df
+	github.com/alecthomas/chroma/v2 v2.27.0
+	github.com/andybalholm/brotli v1.3.0
+	github.com/gomarkdown/markdown v0.0.0-20261227231109-59453900a357
 	github.com/microbus-io/errors v1.4.0
-	golang.org/x/net v0.55.0
-	golang.org/x/text v0.37.0
+	golang.org/x/net v0.65.0
+	golang.org/x/text v0.45.0
 )
 
 require (
-	github.com/dlclark/regexp2 v1.12.0 // indirect
+	github.com/dlclark/regexp2/v2 v2.18.0 // indirect
 	github.com/microbus-io/copyrighter v1.4.0 // indirect
 )
