@@ -112,6 +112,7 @@ func (wgt *InputTimeZoneWidget) Draw(w io.Writer, r *http.Request) (err error) {
 	// Region dropdown
 	selectIDs := []string{}
 	regions := map[string]*widget.TagWidget{}
+	orderedRegions := []*widget.TagWidget{} // In order of appearance, to match the region dropdown
 	randomID := widget.RandomAlphaNumID(8)
 	selectIDs = append(selectIDs, randomID)
 	tagWorld := Tag("select").
@@ -153,6 +154,7 @@ func (wgt *InputTimeZoneWidget) Draw(w io.Writer, r *http.Request) (err error) {
 					Attr("data-region", region)
 			}
 			regions[region] = tagRegion
+			orderedRegions = append(orderedRegions, tagRegion)
 
 			desc := region
 			p := strings.LastIndex(desc, "/")
@@ -193,7 +195,7 @@ func (wgt *InputTimeZoneWidget) Draw(w io.Writer, r *http.Request) (err error) {
 		Class("InputTimeZone").
 		Attr("data-id", wgt.ID()).
 		Add(tagWorld)
-	for _, region := range regions {
+	for _, region := range orderedRegions {
 		spanTag.Add(region)
 	}
 	for _, id := range selectIDs {
