@@ -1,5 +1,12 @@
 # BESPA
 
+[![License Apache 2](https://img.shields.io/badge/License-Apache2-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
+[![Go](https://img.shields.io/badge/Go-1.27.3+-00ADD8?logo=go&logoColor=white)](https://go.dev/)
+[![Reference](https://pkg.go.dev/badge/github.com/microbus-io/bespa)](https://pkg.go.dev/github.com/microbus-io/bespa)
+[![Test](https://github.com/microbus-io/bespa/actions/workflows/test.yaml/badge.svg?branch=main&event=push)](https://github.com/microbus-io/bespa/actions/workflows/test.yaml)
+[![Vulnerabilities](https://github.com/microbus-io/bespa/actions/workflows/vulncheck.yaml/badge.svg?branch=main&event=push)](https://github.com/microbus-io/bespa/actions/workflows/vulncheck.yaml)
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/FAJHnGkNqJ)
+
 **Backend Single Page Application** — a Go library for building interactive web apps where all HTML is rendered on the server, state lives in the URL, and a tiny client-side runtime swaps in updated fragments as state changes.
 
 No npm. No bundler. No separate frontend repo. Add one `go get` to your project and ship.
