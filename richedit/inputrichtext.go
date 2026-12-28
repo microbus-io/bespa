@@ -17,7 +17,8 @@ limitations under the License.
 package richedit
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"fmt"
 	"io"
 	"net/http"
@@ -320,7 +321,7 @@ func (wgt *InputRichTextWidget) Draw(w io.Writer, r *http.Request) (err error) {
 	if len(wgt.mentionFeeds) > 0 {
 		opts["mentions"] = wgt.mentionFeeds
 	}
-	optsJSON, err := json.Marshal(opts)
+	optsJSON, err := json.Marshal(opts, jsontext.AllowInvalidUTF8(true), jsontext.EscapeForHTML(true), jsontext.EscapeForJS(true))
 	if err != nil {
 		return errors.Trace(err)
 	}
@@ -331,10 +332,8 @@ func (wgt *InputRichTextWidget) Draw(w io.Writer, r *http.Request) (err error) {
 
 	errTag := Tag("")
 	if invalid && wgt.errMsg != "" {
-		msgJSON, _ := json.Marshal(wgt.errMsg)
+		msgJSON, _ := json.Marshal(wgt.errMsg, jsontext.AllowInvalidUTF8(true), jsontext.EscapeForHTML(true), jsontext.EscapeForJS(true))
 		encoded := string(msgJSON)
-		encoded = strings.ReplaceAll(encoded, "<", "\\u003c")
-		encoded = strings.ReplaceAll(encoded, ">", "\\u003e")
 		errTag = Tag("script").Add(factory.HTMLUnsafe(
 			`input_setCustomValidity("`, randomID, `", `, encoded, `)`,
 		))

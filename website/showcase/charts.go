@@ -17,7 +17,8 @@ limitations under the License.
 package showcase
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"fmt"
 	"net/http"
 	"sort"
@@ -104,9 +105,9 @@ func HandleCharts(w http.ResponseWriter, r *http.Request) {
 			maxGDP = us.GDPPerCapita
 		}
 	}
-	abbrevsJSON, _ := json.Marshal(abbrevs)
-	gdpsJSON, _ := json.Marshal(gdps)
-	mapDataJSON, _ := json.Marshal(mapData)
+	abbrevsJSON, _ := json.Marshal(abbrevs, jsontext.EscapeForHTML(true), jsontext.EscapeForJS(true))
+	gdpsJSON, _ := json.Marshal(gdps, jsontext.EscapeForHTML(true), jsontext.EscapeForJS(true))
+	mapDataJSON, _ := json.Marshal(mapData, jsontext.EscapeForHTML(true), jsontext.EscapeForJS(true))
 
 	echartsColumn := wf.Chart(fmt.Sprintf(`{
 		title: { text: 'GDP/Capita' },

@@ -17,7 +17,7 @@ limitations under the License.
 package showcase
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"math/rand"
 	"net/http"
 
@@ -73,7 +73,7 @@ func HandleFiniteProgressStatus(w http.ResponseWriter, r *http.Request) {
 	if progress == 100 {
 		u = "?done=1"
 	}
-	json.NewEncoder(w).Encode(struct {
+	json.MarshalWrite(w, struct {
 		Value  int    `json:"value"`
 		Stop   bool   `json:"stop"`
 		Action string `json:"action"`
@@ -92,7 +92,7 @@ func HandleInfiniteProgressStatus(w http.ResponseWriter, r *http.Request) {
 		value = 100
 	}
 	// Job complete
-	json.NewEncoder(w).Encode(struct {
+	json.MarshalWrite(w, struct {
 		Value int `json:"value"`
 	}{
 		Value: value,

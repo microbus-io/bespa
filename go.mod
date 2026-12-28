@@ -1,6 +1,6 @@
 module github.com/microbus-io/bespa
 
-go 1.25.0
+go 1.27.3
 
 tool github.com/microbus-io/copyrighter
 
@@ -8,7 +8,7 @@ require (
 	github.com/alecthomas/chroma/v2 v2.24.1
 	github.com/andybalholm/brotli v1.2.1
 	github.com/gomarkdown/markdown v0.0.0-20260417124207-7d523f7318df
-	github.com/microbus-io/errors v1.0.1
+	github.com/microbus-io/errors v1.4.0
 	golang.org/x/net v0.55.0
 	golang.org/x/text v0.37.0
 )

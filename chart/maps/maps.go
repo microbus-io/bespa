@@ -41,7 +41,8 @@ package maps
 import (
 	"bytes"
 	"embed"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"net/http"
 	"strings"
 	"sync"
@@ -89,13 +90,13 @@ type indexedFC struct {
 }
 
 type indexedFeature struct {
-	raw  json.RawMessage
+	raw  jsontext.Value
 	name string
 }
 
 func mustIndex(data []byte) *indexedFC {
 	var top struct {
-		Features []json.RawMessage `json:"features"`
+		Features []jsontext.Value `json:"features"`
 	}
 	if err := json.Unmarshal(data, &top); err != nil {
 		panic(err)

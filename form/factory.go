@@ -18,8 +18,8 @@ package form
 
 import (
 	"embed"
-	"encoding/json"
-	"strings"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 
 	"github.com/microbus-io/bespa/basic"
 	"github.com/microbus-io/bespa/widget"
@@ -58,15 +58,12 @@ type Widget = widget.Widget
 type InputWidget = widget.InputWidget
 type BytesWidget = widget.BytesWidget
 
-// jsLiteral encodes s as a JSON-quoted JavaScript string literal, then
-// unicode-escapes < and > so that an embedded "</script>" in the value
-// cannot terminate the surrounding <script> tag.
+// jsLiteral encodes s as a JSON-quoted JavaScript string literal, with <, >, & and the line and paragraph
+// separators unicode-escaped, so that an embedded "</script>" in the value cannot terminate the surrounding
+// <script> tag. Invalid UTF-8 is replaced with U+FFFD.
 func jsLiteral(s string) string {
-	b, _ := json.Marshal(s)
-	out := string(b)
-	out = strings.ReplaceAll(out, "<", "\\u003c")
-	out = strings.ReplaceAll(out, ">", "\\u003e")
-	return out
+	b, _ := json.Marshal(s, jsontext.AllowInvalidUTF8(true), jsontext.EscapeForHTML(true), jsontext.EscapeForJS(true))
+	return string(b)
 }
 
 // customValidityScript returns a <script> tag that calls

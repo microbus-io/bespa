@@ -17,7 +17,8 @@ limitations under the License.
 package widget
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"net/http"
 	"net/url"
 	"strings"
@@ -108,6 +109,9 @@ func (s State) HasChanges() bool {
 
 // MarshalJSON marshals the state as a JSON map, excluding any variables that begin
 // with an underscore, with the exception of the _back variable that is marshaled.
+// The characters <, >, & and the line and paragraph separators are unicode-escaped, so that the JSON
+// can be written into HTML. encoding/json/v2 re-encodes the result with the options of its caller, so call
+// MarshalJSON directly, or pass jsontext.EscapeForHTML and jsontext.EscapeForJS, to keep them escaped.
 func (s State) MarshalJSON() ([]byte, error) {
 	m := map[string]string{}
 	for k, v := range url.Values(s) {
@@ -115,6 +119,14 @@ func (s State) MarshalJSON() ([]byte, error) {
 			m[k] = v[0]
 		}
 	}
-	b, err := json.Marshal(m)
+	b, err := json.Marshal(m,
+		json.Deterministic(true),
+		// The state comes from the request, so it may hold invalid UTF-8, which is replaced with U+FFFD rather
+		// than failing the page. Distinct invalid keys may become duplicates of one another as a result.
+		jsontext.AllowInvalidUTF8(true),
+		jsontext.AllowDuplicateNames(true),
+		jsontext.EscapeForHTML(true),
+		jsontext.EscapeForJS(true),
+	)
 	return b, errors.Trace(err)
 }

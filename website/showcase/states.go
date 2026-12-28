@@ -17,7 +17,7 @@ limitations under the License.
 package showcase
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"net/http"
 	"path/filepath"
 	"strings"
@@ -152,5 +152,5 @@ func HandleQueryStates(w http.ResponseWriter, r *http.Request) {
 			Desc:  us.Abbrev,
 		})
 	}
-	json.NewEncoder(w).Encode(result)
+	json.MarshalWrite(w, result)
 }

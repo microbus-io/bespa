@@ -19,7 +19,6 @@ package widget
 import (
 	"crypto/md5"
 	"encoding/hex"
-	"encoding/json"
 	"fmt"
 	"html"
 	"io"
@@ -178,7 +177,7 @@ func (wgt *PageWidget) Draw(w io.Writer, r *http.Request) (err error) {
 	}
 
 	// Serialize state
-	stateJson, err := json.Marshal(state)
+	stateJson, err := state.MarshalJSON()
 	if err != nil {
 		return errors.Trace(err)
 	}
